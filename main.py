@@ -14,6 +14,11 @@ CALL = (
     "dies on a daily close below $45,875."
 )
 
+# The gate requires 1-400 characters of UTF-8 text, not only whitespace.
+# Fail loudly here rather than shipping an entry the gate would refuse.
+if not 1 <= len(CALL) <= 400 or not CALL.strip():
+    raise ValueError("call must be 1-400 non-blank characters")
+
 
 def main() -> None:
     for path in ("/output/entry.txt", "output/entry.txt"):
